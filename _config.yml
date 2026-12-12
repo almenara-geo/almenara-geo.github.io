@@ -1,0 +1,40 @@
+# ─── Ajustes generales ───────────────────────────────────────────
+title: "Almenara · Informes de Inteligencia"
+description: "Análisis de inteligencia de fuentes abiertas sobre geopolítica, seguridad y amenazas. Seguimiento de conflictos, actores estatales y no estatales, ciberamenazas, desinformación y señales de alerta temprana."
+author: "Tu nombre o alias"
+lang: es
+
+# GitHub Pages rellena url y baseurl automáticamente.
+# Solo descomenta si usas un dominio propio:
+# url: "https://tudominio.com"
+# baseurl: ""
+
+# ─── Colección de informes ───────────────────────────────────────
+collections:
+  informes:
+    output: true
+    permalink: /informes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: informes
+    values:
+      layout: informe
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+
+feed:
+  collections:
+    - informes
+
+exclude:
+  - README.md
+  - PLANTILLA.md

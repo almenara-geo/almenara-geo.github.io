@@ -1,0 +1,51 @@
+---
+layout: default
+title: Informes
+---
+{%- assign informes = site.informes | sort: 'date' | reverse -%}
+
+<section class="hero">
+  <p class="mono kicker">// ARCHIVO DE ANÁLISIS</p>
+  <h1>{{ site.title }}</h1>
+  <p class="lede">{{ site.description }}</p>
+  <p class="mono muted">{{ informes.size }} informe{% if informes.size != 1 %}s{% endif %} publicados</p>
+</section>
+
+<section class="filters">
+  <input id="q" type="search" placeholder="Buscar por título, resumen, región o etiqueta…" autocomplete="off">
+  <select id="f-tlp">
+    <option value="">TLP: todos</option>
+    <option value="clear">TLP:CLEAR</option>
+    <option value="green">TLP:GREEN</option>
+    <option value="amber">TLP:AMBER</option>
+  </select>
+  <select id="f-conf">
+    <option value="">Confianza: todas</option>
+    <option value="alta">Alta</option>
+    <option value="moderada">Moderada</option>
+    <option value="baja">Baja</option>
+  </select>
+</section>
+
+<ul class="report-list" id="list">
+  {%- for r in informes -%}
+  {%- assign tlp = r.tlp | downcase | replace: 'tlp:', '' -%}
+  {%- assign etiq = r.etiquetas | join: ' ' -%}
+  <li class="card"
+      data-tlp="{{ tlp }}"
+      data-conf="{{ r.confianza | downcase }}"
+      data-text="{{ r.title | append: ' ' | append: r.resumen | append: ' ' | append: r.region | append: ' ' | append: etiq | downcase | escape }}">
+    <div class="card-meta mono">
+      {% if r.ref %}<span>{{ r.ref }}</span> · {% endif %}
+      <time datetime="{{ r.date | date_to_xmlschema }}">{{ r.date | date: '%d/%m/%Y' }}</time>
+      {% if r.pdf %} · <span>PDF</span>{% endif %}
+    </div>
+    <h2><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h2>
+    {% if r.resumen %}<p>{{ r.resumen }}</p>{% endif %}
+    {% include badges.html r=r %}
+  </li>
+  {%- endfor -%}
+</ul>
+<p id="empty" class="muted" hidden>Ningún informe coincide con el filtro.</p>
+
+<script src="{{ '/assets/js/filtro.js' | relative_url }}"></script>

@@ -1,0 +1,12 @@
+{%- assign r = include.r -%}
+<div class="badges">
+  {%- if r.tlp -%}
+  {%- assign tlp = r.tlp | downcase | replace: 'tlp:', '' | replace: '+strict', '-strict' -%}
+  <span class="badge tlp tlp-{{ tlp }}">TLP:{{ r.tlp | upcase | replace: 'TLP:', '' }}</span>
+  {%- endif -%}
+  {%- if r.confianza -%}
+  <span class="badge conf conf-{{ r.confianza | downcase }}">Confianza {{ r.confianza | downcase }}</span>
+  {%- endif -%}
+  {%- if r.region -%}<span class="badge">{{ r.region }}</span>{%- endif -%}
+  {%- for e in r.etiquetas -%}<span class="badge tag">#{{ e }}</span>{%- endfor -%}
+</div>
